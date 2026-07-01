@@ -1,1 +1,6 @@
 pkg/
+
+# SECURITY: never commit real csync2 keys. They are per-cluster shared secrets.
+# Only the .example placeholder belongs in version control.
+files/keys/*.key
+!files/keys/*.key.example

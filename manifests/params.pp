@@ -8,7 +8,12 @@ class csync2::params {
   $default_includes = ['/var/tmp']
   $default_excludes = undef
   $default_auto     = 'none'
-  $default_key      = 'puppet:///modules/csync2/keys/default.key'
+  # SECURITY: this module no longer ships a bundled csync2 key. A shared,
+  # committed key meant every deployment authenticated its cluster with the
+  # same world-known secret. There is intentionally no default; each cluster
+  # must supply its own key (generated with `csync2 -k`) via the group's
+  # key_source parameter. See files/keys/default.key.example.
+  $default_key      = undef
 
   case $::osfamily {
     'RedHat': {

@@ -1,0 +1,15 @@
+fixtures:
+  repositories:
+    # stdlib 4.x still ships the legacy validate_* / ensure_packages functions
+    # this module relies on (they were removed in stdlib 9).
+    stdlib:
+      repo: "https://github.com/puppetlabs/puppetlabs-stdlib.git"
+      ref: "4.25.1"
+    concat:
+      repo: "https://github.com/puppetlabs/puppetlabs-concat.git"
+      ref: "4.2.1"
+    xinetd:
+      repo: "https://github.com/puppetlabs/puppetlabs-xinetd.git"
+      ref: "2.3.0"
+  symlinks:
+    csync2: "#{source_dir}"

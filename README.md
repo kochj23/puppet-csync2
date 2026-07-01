@@ -27,4 +27,24 @@ Additionally, you will need to define a csync2 GROUP key. To do this you will ne
 installation somewhere. You will then use 'csync2 -k <keyfile>' to write the key. Define this key on your puppet 
 master or as a local file and define it in the key_source variable in the csync2::group.
 
+### Security: you MUST supply your own key
+
+This module does **not** ship a csync2 key, and there is intentionally no
+default. Earlier versions committed a real key at `files/keys/default.key` and
+defaulted to it, which meant every deployment authenticated its cluster with the
+same world-known secret. That key has been removed and `key_source` is now
+mandatory. `csync2::group` will fail to compile if no `key_source` is given.
+
+Generate a unique per-cluster key and publish it through a **private** channel
+(never a shared/public repository):
+
+    csync2 -k default.key
+
+    csync2::group { 'default':
+      includes   => ['path1', 'path2'],
+      key_source => 'puppet:///private/csync2/default.key',
+    }
+
+See `files/keys/default.key.example` for details.
+
 For more general csync2 documentation, please refer to: http://oss.linbit.com/csync2/

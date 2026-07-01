@@ -35,6 +35,14 @@ define csync2::group (
   include ::csync2
   include ::csync2::params
 
+  #SECURITY: refuse to proceed without an explicit, user-supplied key. The
+  #module used to ship a real key (files/keys/default.key) and default to it,
+  #which meant every cluster shared one world-known secret. Each cluster must
+  #now generate its own key with `csync2 -k` and pass it via key_source.
+  if $key_source == undef {
+    fail("csync2::group[${name}]: no key_source provided. Generate a unique key with 'csync2 -k default.key', publish it through a PRIVATE fileserver mount or secrets store, and set the key_source parameter. See files/keys/default.key.example.")
+  }
+
   #Variable validators
   validate_string($group_key)
   validate_string($key_source)
